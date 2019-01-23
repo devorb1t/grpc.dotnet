@@ -57,7 +57,7 @@ namespace Grpc.AspNetCore.Server.Internal
             return msgBuffer;
         }
 
-        public static async Task WriteMessageAsync(Stream stream, byte[] buffer, int offset, int count)
+        public static async Task WriteMessageAsync(Stream stream, byte[] buffer, int offset, int count, bool flush = false)
         {
             var delimiterBuffer = new byte[1 + MessageDelimiterSize];
             delimiterBuffer[0] = 0; // = non-compressed
@@ -65,6 +65,11 @@ namespace Grpc.AspNetCore.Server.Internal
             await stream.WriteAsync(delimiterBuffer, 0, delimiterBuffer.Length);
 
             await stream.WriteAsync(buffer, offset, count);
+
+            if (flush)
+            {
+                await stream.FlushAsync();
+            }
         }
 
         // reads exactly the number of requested bytes (returns true if successfully read).
@@ -95,7 +100,7 @@ namespace Grpc.AspNetCore.Server.Internal
         {
             if (dest.Length < MessageDelimiterSize)
             {
-                throw new ArgumentException("Buffer too small to decode message length.");
+                throw new ArgumentException("Buffer too small to encode message length.");
             }
 
             ulong unsignedValue = (ulong)messageLength;

@@ -18,17 +18,20 @@
 
 using System.IO;
 using System.IO.Pipelines;
+using Grpc.AspNetCore.Server;
 using Grpc.AspNetCore.Server.Internal;
 
 namespace Grpc.AspNetCore.Performance.Internal
 {
     internal static class MessageHelpers
     {
+        private static readonly GrpcServiceOptions TestServiceOptions = new GrpcServiceOptions();
+
         public static void WriteMessage(Stream stream, byte[] message)
         {
             var pipeWriter = new StreamPipeWriter(stream);
 
-            PipeExtensions.WriteMessageAsync(pipeWriter, message, flush: true).GetAwaiter().GetResult();
+            PipeExtensions.WriteMessageAsync(pipeWriter, message, TestServiceOptions, flush: true).GetAwaiter().GetResult();
         }
     }
 }

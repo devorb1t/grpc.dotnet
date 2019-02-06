@@ -45,10 +45,8 @@ namespace Grpc.AspNetCore.FunctionalTests.Infrastructure
             return message;
         }
 
-        public static async Task<T> AssertReadMessageStreamAsync<T>(Stream stream) where T : IMessage, new()
+        public static async Task<T> AssertReadStreamMessageAsync<T>(PipeReader pipeReader) where T : IMessage, new()
         {
-            var pipeReader = new StreamPipeReader(stream);
-
             var messageData = await pipeReader.ReadStreamMessageAsync();
 
             if (messageData == null)

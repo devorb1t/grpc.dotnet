@@ -20,6 +20,7 @@ namespace Grpc.AspNetCore.Server.Internal
 {
     internal static class GrpcProtocolConstants
     {
+        internal const string TimeoutHeader = "grpc-timeout";
         internal const string StatusTrailer = "grpc-status";
         internal const string MessageTrailer = "grpc-message";
     }

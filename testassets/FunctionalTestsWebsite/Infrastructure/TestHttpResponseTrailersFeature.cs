@@ -21,6 +21,9 @@ using Microsoft.AspNetCore.Http.Features;
 
 namespace FunctionalTestsWebsite.Infrastructure
 {
+    /// <summary>
+    /// Workaround for https://github.com/aspnet/AspNetCore/issues/6880
+    /// </summary>
     public class TestHttpResponseTrailersFeature : IHttpResponseTrailersFeature
     {
         public IHeaderDictionary Trailers { get; set; }

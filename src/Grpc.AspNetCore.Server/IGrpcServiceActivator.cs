@@ -18,9 +18,22 @@
 
 namespace Grpc.AspNetCore.Server
 {
+    /// <summary>
+    /// A <see cref="TGrpcService"/> activator abstraction.
+    /// </summary>
+    /// <typeparam name="TGrpcService">The service type.</typeparam>
     public interface IGrpcServiceActivator<TGrpcService> where TGrpcService : class
     {
+        /// <summary>
+        /// Creates a service.
+        /// </summary>
+        /// <returns>The created service.</returns>
         TGrpcService Create();
+
+        /// <summary>
+        /// Releases the specified service.
+        /// </summary>
+        /// <param name="hub">The service to release.</param>
         void Release(TGrpcService service);
     }
 }

@@ -47,7 +47,7 @@ namespace Grpc.Net.Client
                 LoggerMessage.Define(LogLevel.Trace, new EventId(7, "MessageSent"), "Message sent.");
 
             private static readonly Action<ILogger, Exception?> _errorSendingMessage =
-                LoggerMessage.Define(LogLevel.Error, new EventId(8, "ErrorSendingMessage"), "Error reading message.");
+                LoggerMessage.Define(LogLevel.Error, new EventId(8, "ErrorSendingMessage"), "Error sending message.");
 
             private static readonly Action<ILogger, Type, int, Exception?> _serializedMessage =
                 LoggerMessage.Define<Type, int>(LogLevel.Trace, new EventId(9, "SerializedMessage"), "Serialized '{MessageType}' to {MessageLength} byte message.");

@@ -36,4 +36,8 @@
     <Compile Include="..\Shared\DefaultSerializationContext.cs" Link="Internal\DefaultSerializationContext.cs" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Grpc.Net.Common\Grpc.Net.Common.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -19,6 +19,7 @@
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
 using Grpc.AspNetCore.Microbenchmarks.Internal;
+using Grpc.AspNetCore.Server;
 
 namespace Grpc.AspNetCore.Microbenchmarks.Server
 {
@@ -26,7 +27,8 @@ namespace Grpc.AspNetCore.Microbenchmarks.Server
     {
         public InterceptedUnaryServerCallHandlerBenchmark()
         {
-            ServiceOptions.Interceptors.Add<UnaryAwaitInterceptor>();
+            Interceptors = new InterceptorCollection();
+            Interceptors.Add<UnaryAwaitInterceptor>();
         }
 
         [Benchmark]

@@ -18,7 +18,6 @@
 
 using System.Collections.Generic;
 using System.IO;
-using System.IO.Compression;
 using System.Threading.Tasks;
 using BenchmarkDotNet.Attributes;
 using Chat;
@@ -66,23 +65,6 @@ namespace Grpc.AspNetCore.Microbenchmarks.Server
         public Task CompressedHandleCallAsync()
         {
             return InvokeUnaryRequestAsync();
-        }
-    }
-
-    public class TestCompressionProvider : ICompressionProvider
-    {
-        public const string Name = "test-provider";
-
-        public string EncodingName => Name;
-
-        public Stream CreateCompressionStream(Stream stream, CompressionLevel? compressionLevel)
-        {
-            return stream;
-        }
-
-        public Stream CreateDecompressionStream(Stream stream)
-        {
-            return stream;
         }
     }
 }

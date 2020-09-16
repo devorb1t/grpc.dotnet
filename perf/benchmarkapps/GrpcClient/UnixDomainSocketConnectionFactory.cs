@@ -16,29 +16,38 @@
 
 #endregion
 
+using System.IO;
 using System.Net;
-using System.Net.Connections;
+using System.Net.Http;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace GrpcClient
 {
-    // Removed in .NET 5. Re-enable when support is added back in .NET 6
-    /*
-    public class UnixDomainSocketConnectionFactory : SocketsConnectionFactory
+    public class UnixDomainSocketConnectionFactory
     {
         private readonly EndPoint _endPoint;
 
-        public UnixDomainSocketConnectionFactory(EndPoint endPoint) : base(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified)
+        public UnixDomainSocketConnectionFactory(EndPoint endPoint)
         {
             _endPoint = endPoint;
         }
 
-        public override ValueTask<Connection> ConnectAsync(EndPoint? endPoint, IConnectionProperties? options = null, CancellationToken cancellationToken = default)
+        public async ValueTask<Stream> ConnectAsync(SocketsHttpConnectionContext _, CancellationToken cancellationToken = default)
         {
-            return base.ConnectAsync(_endPoint, options, cancellationToken);
+            var socket = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
+
+            try
+            {
+                await socket.ConnectAsync(_endPoint, cancellationToken).ConfigureAwait(false);
+                return new NetworkStream(socket, true);
+            }
+            catch
+            {
+                socket.Dispose();
+                throw;
+            }
         }
     }
-    */
 }

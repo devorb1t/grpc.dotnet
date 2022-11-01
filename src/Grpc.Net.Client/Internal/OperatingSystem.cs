@@ -23,16 +23,23 @@ namespace Grpc.Net.Client.Internal;
 internal interface IOperatingSystem
 {
     bool IsBrowser { get; }
+    bool IsAndroid { get; }
 }
 
-internal class OperatingSystem : IOperatingSystem
+internal sealed class OperatingSystem : IOperatingSystem
 {
     public static readonly OperatingSystem Instance = new OperatingSystem();
 
     public bool IsBrowser { get; }
+    public bool IsAndroid { get; }
 
     private OperatingSystem()
     {
         IsBrowser = RuntimeInformation.IsOSPlatform(OSPlatform.Create("browser"));
+#if NET5_0_OR_GREATER
+        IsAndroid = System.OperatingSystem.IsAndroid();
+#else
+        IsAndroid = false;
+#endif
     }
 }
